@@ -241,8 +241,12 @@ document.querySelectorAll(".tool").forEach(button => {
   });
 });
 
-// Dessin et déplacement
+
+// Dessin et déplacement - VERSION CORRIGÉE
+
 svg.addEventListener("pointerdown", event => {
+  event.preventDefault();
+
   const p = position(event);
 
   if (selectedTool === "select") {
@@ -257,9 +261,9 @@ svg.addEventListener("pointerdown", event => {
         id: obj.id,
         start: p,
         originalX: obj.x,
-        originalY: obj.y
+        originalY: obj.y,
+        pointerId: event.pointerId
       };
-      svg.setPointerCapture(event.pointerId);
     }
 
     render();
@@ -273,14 +277,21 @@ svg.addEventListener("pointerdown", event => {
   drawing = {
     mode: "draw",
     type: selectedTool,
-    start: p
+    start: p,
+    pointerId: event.pointerId
   };
 
-  svg.setPointerCapture(event.pointerId);
+  renderPreview({
+    type: selectedTool,
+    x: p.x,
+    y: p.y,
+    w: 0,
+    h: 0
+  });
 });
 
-svg.addEventListener("pointermove", event => {
-  if (!drawing) return;
+window.addEventListener("pointermove", event => {
+  if (!drawing || event.pointerId !== drawing.pointerId) return;
 
   const p = position(event);
 
@@ -288,10 +299,15 @@ svg.addEventListener("pointermove", event => {
     const obj = objects.find(o => o.id === drawing.id);
     if (!obj) return;
 
-    obj.x = Math.max(0, Math.min(SIZE - obj.w,
-      drawing.originalX + p.x - drawing.start.x));
-    obj.y = Math.max(0, Math.min(SIZE - obj.h,
-      drawing.originalY + p.y - drawing.start.y));
+    obj.x = Math.max(0, Math.min(
+      SIZE - obj.w,
+      drawing.originalX + p.x - drawing.start.x
+    ));
+
+    obj.y = Math.max(0, Math.min(
+      SIZE - obj.h,
+      drawing.originalY + p.y - drawing.start.y
+    ));
 
     render();
     return;
@@ -308,8 +324,8 @@ svg.addEventListener("pointermove", event => {
   });
 });
 
-svg.addEventListener("pointerup", event => {
-  if (!drawing) return;
+window.addEventListener("pointerup", event => {
+  if (!drawing || event.pointerId !== drawing.pointerId) return;
 
   const p = position(event);
 
@@ -336,9 +352,10 @@ svg.addEventListener("pointerup", event => {
   render();
 });
 
-svg.addEventListener("pointercancel", () => {
+window.addEventListener("pointercancel", () => {
   drawing = null;
   previewLayer.innerHTML = "";
+  render();
 });
 
 // Suppression
