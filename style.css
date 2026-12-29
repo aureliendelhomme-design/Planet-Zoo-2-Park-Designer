@@ -261,3 +261,46 @@ footer {
     padding: 12px;
   }
 }
+
+/* Editeur 2D */
+.grid-canvas {
+  overflow: visible;
+  background: none;
+}
+
+.grid-canvas svg {
+  max-width: none;
+  user-select: none;
+}
+
+#gridCanvas {
+  width: 1000px;
+  height: 1000px;
+}
+
+#gridCanvas svg {
+  cursor: crosshair;
+}
+
+#gridCanvas svg g[data-id] {
+  cursor: move;
+}
+
+.editor {
+  overflow: auto;
+}
+
+#view2dPanel {
+  overflow: auto;
+}
+
+#view2dPanel .canvas-area {
+  overflow: auto;
+}
+
+@media (max-width: 650px) {
+  .view-panel {
+    overflow: auto;
+  }
+}
+
