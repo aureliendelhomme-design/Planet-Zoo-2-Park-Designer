@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Planet Zoo 2 Park Designer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="logo">PZ</span>
+    <div>
+      <h1>Planet Zoo 2</h1>
+      <small>PARK DESIGNER</small>
+    </div>
+  </div>
+  <div class="project-name">Mon nouveau zoo</div>
+  <button id="saveBtn" class="save-btn">Sauvegarder</button>
+</header>
+
+<div class="workspace">
+
+  <aside class="sidebar">
+    <h2>Outils de construction</h2>
+
+    <button class="tool active" data-tool="select">↖ Sélection</button>
+    <button class="tool" data-tool="path">⌁ Allées</button>
+    <button class="tool" data-tool="habitat">▧ Enclos</button>
+    <button class="tool" data-tool="building">⌂ Bâtiments</button>
+    <button class="tool" data-tool="water">≈ Eau</button>
+    <button class="tool" data-tool="vegetation">♣ Végétation</button>
+    <button class="tool" data-tool="terrain">▲ Terrain</button>
+
+    <div class="sidebar-section">
+      <h3>Projet</h3>
+      <p>Surface du terrain</p>
+      <strong>250 × 250 m</strong>
+      <p>Échelle du plan</p>
+      <strong>1 case = 1 m</strong>
+    </div>
+  </aside>
+
+  <main class="editor">
+
+    <div class="toolbar">
+      <div class="view-controls">
+        <button id="view2d" class="view-btn active">Vue 2D</button>
+        <button id="view3d" class="view-btn">Vue 3D</button>
+      </div>
+      <div class="zoom-controls">
+        <button id="zoomOut">−</button>
+        <span id="zoomValue">100 %</span>
+        <button id="zoomIn">+</button>
+        <button id="resetZoom">Réinitialiser</button>
+      </div>
+    </div>
+
+    <section id="view2dPanel" class="view-panel">
+      <div class="canvas-area">
+        <div id="gridCanvas" class="grid-canvas">
+          <div class="welcome">
+            <h2>Bienvenue dans ton zoo !</h2>
+            <p>Commence par dessiner ton premier aménagement.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="view3dPanel" class="view-panel hidden">
+      <div class="empty-3d">
+        <div class="cube">◇</div>
+        <h2>Visualisation 3D</h2>
+        <p>Le moteur 3D sera intégré à la prochaine étape.</p>
+      </div>
+    </section>
+
+  </main>
+
+</div>
+
+<footer>
+  Planet Zoo 2 Park Designer · Version 0.1 · Projet personnel
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
